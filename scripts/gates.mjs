@@ -233,6 +233,6 @@ if (unique.length === 0) {
 console.log(`\nViolações (${unique.length}):`)
 for (const v of unique) {
   // Formato: ID arquivo[:linha] [dependência] — detalhe
-  console.log(`${v.rule} ${v.file}${v.name && v.file.endsWith('package.json') ? ` ${v.name}` : ''} — ${v.detail}`)
+  console.log(`${v.rule} ${v.file}${v.name && v.file.split(':')[0].endsWith('package.json') ? ` ${v.name}` : ''} — ${v.detail}`)
 }
 process.exit(1)

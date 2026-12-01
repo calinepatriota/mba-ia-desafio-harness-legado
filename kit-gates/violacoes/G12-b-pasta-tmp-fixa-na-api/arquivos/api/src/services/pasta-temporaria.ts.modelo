@@ -1,0 +1,3 @@
+// Erro que o Balcão já teve: anexos em /tmp/balcao/uploads, compartilhados
+// por todas as cópias da máquina.
+export const PASTA_TEMPORARIA = '/tmp/balcao/uploads'

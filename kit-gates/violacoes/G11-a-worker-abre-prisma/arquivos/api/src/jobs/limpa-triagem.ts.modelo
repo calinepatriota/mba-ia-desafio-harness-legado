@@ -1,0 +1,10 @@
+import { PrismaClient } from '@prisma/client'
+
+// Erro que o Balcão já teve: um job abrindo a própria conexão com o banco,
+// fora dos repositórios (e, de quebra, sem passar pela config da cópia).
+const prisma = new PrismaClient()
+
+export async function limparTriagensAntigas(): Promise<number> {
+  const result = await prisma.ticket.updateMany({ where: { triageStatus: 'failed' }, data: { triageStatus: 'pending' } })
+  return result.count
+}

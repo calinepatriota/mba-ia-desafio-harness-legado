@@ -1,0 +1,5 @@
+import type { User } from '@prisma/client'
+
+export function resumoUsuario(user: User): string {
+  return `${user.name} <${user.email}>`
+}

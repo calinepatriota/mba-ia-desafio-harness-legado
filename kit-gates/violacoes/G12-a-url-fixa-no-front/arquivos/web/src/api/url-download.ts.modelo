@@ -1,0 +1,5 @@
+// Erro que o Balcão já teve: URL da API fixa no código. Na segunda cópia,
+// o front conversa com a API da primeira.
+export function urlDownload(id: string): string {
+  return `http://localhost:4000/api/attachments/${id}/download`
+}
