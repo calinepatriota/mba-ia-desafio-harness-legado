@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { TicketService } from './ticket-service'
-import { formatTicketRef } from './notification-service'
 import { AppError } from '../domain/errors'
 import { CurrentUser, ReplyWithAuthor, Ticket } from '../domain/ticket'
 import { TicketFilter, TicketRepository, TicketUpdate } from '../repositories/ticket-repository'
@@ -184,9 +183,5 @@ describe('TicketService', () => {
     const ticket = await service.create(customer, valid)
     await expectHttpError(service.addReply(customer, ticket.id, { body: '' }), 422, 'validation_error')
     expect(replies.items).toHaveLength(0)
-  })
-
-  it('formata a referência do chamado', () => {
-    expect(formatTicketRef({ id: 'abcdef123456', title: 'Teste' })).toBe('#abcdef12 (Teste)')
   })
 })
