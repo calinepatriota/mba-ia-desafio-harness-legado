@@ -5,6 +5,7 @@
 //   npm run down      derruba tudo que o `up` desta cópia iniciou (dados ficam)
 //   npm run down -- --purge   idem, apagando também o banco e os anexos desta cópia
 //   npm run status    mostra endereços e o que está no ar
+//   npm run contract  roda a suíte caixa-preta (blackbox/) contra a API DESTA cópia
 //
 // Isolamento: cada cópia tem o próprio projeto do docker compose (balcao-<cópia>),
 // a própria porta de banco, de API e de front, o próprio banco, a própria pasta de
@@ -269,7 +270,8 @@ Balcão no ar — cópia ${COPY_ID}
   Worker:  pid ${state.pids.worker} (IA em modo ${state.aiMode})
   Logs:    ${LOG_DIR}/{api,worker,web}.log
 
-  Caixa-preta: cd blackbox && npm ci && API_URL=http://localhost:${api} npm test
+  Caixa-preta: npm run contract   (= API_URL=http://localhost:${api} npm test em blackbox/)
+  Endereços:   npm run status     (não precisa subir de novo para ver)
   Derrubar:    npm run down`)
 }
 
@@ -354,7 +356,23 @@ async function status() {
   summary(state)
 }
 
+// A suíte caixa-preta usa http://localhost:4000 quando API_URL falta: em outra cópia, ela
+// testaria a API errada e passaria. Aqui o API_URL sai sempre do estado desta cópia.
+async function contract() {
+  const state = readState()
+  const api = state.ports?.api
+  if (!api || !(await httpOk(`http://localhost:${api}/api/health`))) {
+    fail('a API desta cópia não está no ar. Rode "npm run up" primeiro.')
+  }
+  const blackbox = path.join(ROOT, 'blackbox')
+  installDeps(blackbox)
+  const url = `http://localhost:${api}`
+  log(`suíte caixa-preta contra ${url} (API desta cópia)`)
+  const res = spawnSync('npm', ['test'], { cwd: blackbox, stdio: 'inherit', env: { ...process.env, API_URL: url } })
+  process.exit(res.status ?? 1)
+}
+
 const cmd = process.argv[2]
-const commands = { up, down, status }
-if (!commands[cmd]) fail('uso: node scripts/balcao.mjs up|down|status')
+const commands = { up, down, status, contract }
+if (!commands[cmd]) fail('uso: node scripts/balcao.mjs up|down|status|contract')
 await commands[cmd]()

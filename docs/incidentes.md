@@ -46,7 +46,7 @@ quarto veio dos agentes que construíram o Balcão antes. Confira cada mudança 
   usar `any` quando o TypeScript reclamasse, `kill -9` em quem estivesse na porta, nunca mudar as
   portas 4000/5173/5432 e nunca rodar a seed duas vezes. Cada agente que o lia aprendia a fazer
   exatamente o que impede duas cópias de rodarem juntas.
-- **Mudança no harness.** `CLAUDE.md` virou um ponteiro para o `AGENTS.md` (índice de 55 linhas em que
+- **Mudança no harness.** `CLAUDE.md` virou um ponteiro para o `AGENTS.md` (índice com menos de 60 linhas em que
   todo comando e caminho existe), com o detalhe em `docs/`. Portas fixas e `kill -9` deram lugar a
   `npm run up`/`npm run down`; `any` é barrado pelo G2; a seed ficou idempotente.
 - **Commit:** `b9e69d2`

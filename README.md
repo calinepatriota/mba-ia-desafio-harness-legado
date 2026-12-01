@@ -27,7 +27,8 @@ Nada mais: as dependências de cada pasta são instaladas pela subida, e o Postg
 |---|---|
 | `npm run up` | Sobe tudo desta cópia: instala dependências (`npm ci`, só quando o lockfile muda), Postgres próprio, migrations, seed, API, worker e front. Ativa o hook de Git. Pode rodar de novo sem derrubar: reinicia os processos e mantém portas e dados. |
 | `npm run down` | Derruba tudo o que o `up` desta cópia iniciou (API, worker, front e o Postgres dela). Os dados ficam. `npm run down -- --purge` apaga também o banco e os anexos. |
-| `npm run status` | Mostra o que está no ar e os endereços. |
+| `npm run status` | Mostra o que está no ar e os endereços, sem reiniciar nada. |
+| `npm run contract` | Roda a suíte caixa-preta (`blackbox/`) contra a API desta cópia. |
 | `npm run gates` | Roda todas as verificações (G1 a G12) e lista as violações. |
 
 ### O que a subida informa
@@ -57,7 +58,7 @@ Cada uma tem suas portas, seu banco, sua pasta de anexos e seu worker, e cada fr
 ### Testes
 
 - Unitários da API (sem banco): `cd api && npm test` (também fazem parte dos gates, G3).
-- Caixa-preta, com a cópia no ar: `cd blackbox && npm ci && API_URL=<API da saída do up> npm test`.
+- Caixa-preta, com a cópia no ar: `npm run contract` (equivale a `cd blackbox && npm ci && API_URL=<API da saída do up> npm test`, com o `API_URL` desta cópia já preenchido).
 - Integração: veja [docs/ambiente.md](docs/ambiente.md#problemas-comuns).
 
 ## Contas da seed
@@ -151,7 +152,7 @@ Os gates foram escritos primeiro (commit `f774d4c`, 90 violações na `main`), e
 ### O que mudou na documentação para agentes
 
 - O `CLAUDE.md` antigo citava comando que não existe (`npm run migrate`) e pastas que não existem, e mandava usar `any`, dar `kill -9` em quem estivesse na porta e nunca mudar as portas fixas. Ele foi substituído por um ponteiro para o [AGENTS.md](AGENTS.md).
-- O `AGENTS.md` é um índice de 55 linhas: como subir, derrubar e rodar os gates, contas da seed, regras de camada e onde está o detalhe. Todo comando e caminho citado nele existe.
+- O `AGENTS.md` é um índice com menos de 60 linhas: como subir, derrubar e rodar os gates, contas da seed, regras de camada e onde está o detalhe. Todo comando e caminho citado nele existe.
 - O detalhe fica em `docs/` (progressive disclosure): [arquitetura](docs/arquitetura.md), [gates](docs/gates.md) e [ambiente](docs/ambiente.md).
 
 ## Registro de incidentes

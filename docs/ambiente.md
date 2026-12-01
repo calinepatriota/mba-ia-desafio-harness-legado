@@ -33,6 +33,13 @@ Implementação: `scripts/balcao.mjs` (só Node, Git e Docker). `npm run up` / `
 | Worker | um processo por cópia, ligado ao banco da cópia |
 | Front ↔ API | `VITE_API_URL` da cópia; CORS da API aceita só o front da cópia |
 
+## `npm run status` e `npm run contract`
+
+- `status` mostra endereços e o que está no ar sem reiniciar nada (o `up` reinicia os processos).
+- `contract` confere que a API desta cópia responde, instala `blackbox/` (`npm ci`, só se o lockfile
+  mudou) e roda a suíte com o `API_URL` desta cópia. O aviso de vulnerabilidade do `npm ci` em
+  `blackbox/` vem das dependências do repositório base e não afeta a suíte.
+
 ## `npm run down`
 
 Para API, worker e front desta cópia (por grupo de processo, conferindo que o pid é desta cópia) e

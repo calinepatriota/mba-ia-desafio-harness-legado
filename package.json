@@ -10,6 +10,7 @@
     "up": "node scripts/balcao.mjs up",
     "down": "node scripts/balcao.mjs down",
     "status": "node scripts/balcao.mjs status",
+    "contract": "node scripts/balcao.mjs contract",
     "gates": "node scripts/gates.mjs"
   },
   "devDependencies": {

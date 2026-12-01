@@ -48,4 +48,5 @@ Convenções que evitam violações comuns:
 ## O contrato
 
 A API HTTP (rotas, corpos, status, códigos de erro) não muda. A suíte `blackbox/` é o contrato:
-`cd blackbox && npm ci && API_URL=<API da saída do npm run up> npm test`.
+`npm run contract` roda a suíte contra a API desta cópia (o `API_URL` vem de `.balcao/state.json`).
+Sem `API_URL`, a suíte usa `localhost:4000`, que pode ser a API de outra cópia.

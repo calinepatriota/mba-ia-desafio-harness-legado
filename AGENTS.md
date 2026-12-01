@@ -7,8 +7,9 @@ Este arquivo é o índice; o detalhe está em `docs/`.
 ## Ambiente (cada clone/worktree é uma cópia isolada)
 
 - Subir tudo: `npm run up` (deps, Postgres próprio, migrations, seed, API, worker e front).
-  Pode rodar de novo sem derrubar. A saída informa API, front, banco e pasta de anexos.
-- Ver o que está no ar: `npm run status`
+  Rodar de novo sem derrubar funciona: reinicia API, worker e front desta cópia.
+  A saída informa API, front, banco e pasta de anexos.
+- Ver endereços e o que está no ar, sem reiniciar nada: `npm run status`
 - Derrubar esta cópia: `npm run down` (`npm run down -- --purge` apaga banco e anexos)
 - Logs: `.balcao/logs/`. Portas e banco: nunca fixe; use os da saída do `up`.
 - Detalhes e problemas comuns: `docs/ambiente.md`
@@ -16,9 +17,10 @@ Este arquivo é o índice; o detalhe está em `docs/`.
 ## Provar que não quebrou nada
 
 - Gates (G1 a G12, ~5 s): `npm run gates` — última parte da saída = uma linha por violação.
-- Só algumas regras: `npm run gates -- --only G1,G2`
-- Contrato da API: `cd blackbox && npm ci && API_URL=<API> npm test`
-  (`<API>` = linha "API:" da saída de `npm run up`). Rotas, corpos, status e códigos não mudam.
+  Só algumas regras: `npm run gates -- --only G1,G2`. Só testes unitários: `npm --prefix api test`
+- Contrato da API (obrigatório se mudou código em `api/`): `npm run contract` — roda `blackbox/`
+  contra a API desta cópia. Não rode `blackbox/` sem `API_URL`: o padrão `localhost:4000` pode ser
+  outra cópia. Rotas, corpos, status e códigos de erro não mudam.
 - Mexeu em config de gate (`eslint.config.mjs`, `.dependency-cruiser.cjs`, `*/knip.json`,
   `scripts/gates*`)? Rode o kit: `bash kit-gates/verificar.sh . "npm run gates"`
 - O hook `.githooks/pre-commit` roda os gates e bloqueia commit com violação.
