@@ -1,8 +1,9 @@
 # Registro de incidentes
 
 Cada erro de agente vira uma mudança no harness (gate, hook, script ou documento) para não se
-repetir. Os três primeiros foram cometidos pelo agente (Claude Code) que instalou este harness; o
-quarto veio dos agentes que construíram o Balcão antes. Confira cada mudança com `git show --stat <hash>`.
+repetir. Os incidentes 1 a 3 foram cometidos pelo agente (Claude Code) que instalou este harness; o 4 veio
+dos agentes que construíram o Balcão antes; o 5 apareceu numa sessão nova do Claude Code, aberta
+depois da troca do CLAUDE.md para testar se o AGENTS.md bastava. Confira cada mudança com `git show --stat <hash>`.
 
 ## 1. Gate de dependência desligado em silêncio por `exclude: node_modules`
 
@@ -50,3 +51,20 @@ quarto veio dos agentes que construíram o Balcão antes. Confira cada mudança 
   todo comando e caminho existe), com o detalhe em `docs/`. Portas fixas e `kill -9` deram lugar a
   `npm run up`/`npm run down`; `any` é barrado pelo G2; a seed ficou idempotente.
 - **Commit:** `b9e69d2`
+
+## 5. Sessão nova se perdeu no comando do contrato (e podia testar a cópia errada)
+
+- **O que aconteceu.** Uma sessão nova do Claude Code (`claude -p`, sem nenhum contexto além do
+  CLAUDE.md → AGENTS.md) recebeu uma tarefa pequena: testes para dois serviços e provar que nada
+  quebrou. Ela fez a tarefa, mas o comando do contrato (`cd blackbox && npm ci && API_URL=<API> npm
+  test`, com placeholder) falhou em quatro formas diferentes antes de ela achar uma que rodasse
+  (`export API_URL=... && npm --prefix blackbox test`). A sessão também notou que, sem `API_URL`, a
+  suíte usa `http://localhost:4000`: numa máquina com duas cópias, o agente que esquece a variável
+  testa a API de outra cópia e vê tudo passar. Por último, ela não sabia como achar a URL da API sem
+  rodar o `up` de novo (que reinicia tudo).
+- **Mudança no harness.** Novo comando `npm run contract` (`scripts/balcao.mjs`): confere que a API
+  desta cópia responde, instala `blackbox/` e roda a suíte com o `API_URL` tirado de
+  `.balcao/state.json`, sem placeholder. O `AGENTS.md` agora manda usar esse comando, avisa do padrão
+  `localhost:4000`, diz quando o contrato é obrigatório, como rodar só os testes unitários e que
+  `npm run status` mostra os endereços sem reiniciar. A saída do `npm run up` sugere os dois comandos.
+- **Commit:** `115ce7e`
