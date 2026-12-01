@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Hook do Balcão (ativado pelo `npm run up` via git config core.hooksPath .githooks).
+# Roda os gates antes de cada commit e bloqueia o commit se algum falhar. Inclui:
+#   G1 tipos  -> tsc --noEmit em api/ e web/
+#   G2 lint   -> eslint --max-warnings 0 em api/ e web/
+#   e as demais regras (G3 a G12), que levam poucos segundos.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if [ ! -d node_modules ] || [ ! -d api/node_modules ] || [ ! -d web/node_modules ]; then
+  echo "pre-commit: dependências ausentes; rode 'npm run up' antes de commitar." >&2
+  exit 1
+fi
+
+echo "pre-commit: rodando os gates (tsc, eslint e demais regras)..."
+if ! node scripts/gates.mjs; then
+  echo >&2
+  echo "pre-commit: commit bloqueado pelos gates. Corrija as violações acima (sem eslint-disable/@ts-ignore)." >&2
+  exit 1
+fi

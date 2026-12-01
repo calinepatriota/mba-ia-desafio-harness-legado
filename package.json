@@ -7,6 +7,9 @@
     "node": ">=22"
   },
   "scripts": {
+    "up": "node scripts/balcao.mjs up",
+    "down": "node scripts/balcao.mjs down",
+    "status": "node scripts/balcao.mjs status",
     "gates": "node scripts/gates.mjs"
   },
   "devDependencies": {

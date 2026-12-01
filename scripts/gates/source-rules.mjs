@@ -10,12 +10,13 @@
 // Uso: node scripts/gates/source-rules.mjs  -> imprime JSON [{ rule, file, line, message }]
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
 const ts = require('typescript')
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..')
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const SOURCE_EXT = /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs)$/
 
 function walk(dir) {
